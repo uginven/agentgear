@@ -9,7 +9,8 @@
 [English](README.md) · [繁體中文](README.zh-Hant.md) · **简体中文**
 
 <p>
-  <a href="https://github.com/uginven/agentgear/actions/workflows/test.yml"><img alt="Tests" src="https://github.com/uginven/agentgear/actions/workflows/test.yml/badge.svg?branch=main"></a>
+  <a href="https://www.npmjs.com/package/@uginven/agentgear"><img alt="npm" src="https://img.shields.io/npm/v/@uginven/agentgear?style=flat-square&color=E8553A&label=npm"></a>
+  <a href="https://github.com/uginven/agentgear/actions/workflows/test.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/uginven/agentgear/test.yml?branch=main&style=flat-square&label=%E6%B5%8B%E8%AF%95"></a>
   <img alt="Node 18+" src="https://img.shields.io/badge/node-%3E%3D18-339933?style=flat-square">
   <img alt="零依赖" src="https://img.shields.io/badge/%E4%BE%9D%E8%B5%96-0-2EA44F?style=flat-square">
   <a href="#授权"><img alt="MIT 协议" src="https://img.shields.io/badge/%E6%8E%88%E6%9D%83-MIT-blue?style=flat-square"></a>
@@ -39,11 +40,10 @@
 ### 在终端里安装（推荐）
 
 ```sh
-npm install -g https://github.com/uginven/agentgear/archive/refs/heads/main.tar.gz
-agentgear init
+npx @uginven/agentgear init
 ```
 
-- 第一行从 GitHub 全局安装 CLI，第二行启动设置。
+- 会先把 `@uginven/agentgear` 全局安装好，之后直接用 `agentgear` 命令，自动同步也不会因为 npm 清缓存而失效（加 `--no-global` 可跳过）。
 - 自动找出已安装的 Agent、建立 Skill 软链接，改动现有文件或共用插件前都会先问你。
 - 开启自动同步后，任何改动几秒内就会同步到所有 Agent。
 
@@ -52,7 +52,7 @@ agentgear init
 直接把这句贴给 **Claude Code**、**Codex** 或 **Antigravity**：
 
 ```text
-帮我设置 agentgear。尚未安装的话，先执行 `npm install -g https://github.com/uginven/agentgear/archive/refs/heads/main.tar.gz`。执行 `agentgear init --plan`，逐一问我里面的问题，再按我的答案执行 `agentgear init`。
+帮我设置 agentgear（https://github.com/uginven/agentgear）：先执行 `npx @uginven/agentgear init --plan`，逐一问我里面的问题，再按我的答案执行 `npx @uginven/agentgear init`。
 ```
 
 Agent 会用自己的原生按钮一题题问你（`AskUserQuestion`、`request_user_input` 或 `ask_question`），问完照你的选择执行。
@@ -341,13 +341,13 @@ agentgear init
 - **系统要求**：Node 18+（零 npm 依赖）。自动同步支持 macOS（`launchd`）与 Linux（`systemd`）；Windows 可手动执行同步命令（插件共用目前仅支持 macOS／Linux）。只有 `remote` 需要 git。
 - **更新**：
   ```sh
-  npm install -g https://github.com/uginven/agentgear/archive/refs/heads/main.tar.gz
+  npm install -g @uginven/agentgear@latest
   agentgear sync   # 一并更新附带的 /agentgear Skill
   ```
 - **卸载**：
   ```sh
   agentgear mcp auto off
-  npm uninstall -g agentgear
+  npm uninstall -g @uginven/agentgear
   ```
   你的 Skill 会完整留在 `~/.agents/skills/`，现有链接与已同步配置都照常保留。
 

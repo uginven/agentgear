@@ -62,7 +62,7 @@ const M = {
     gInstalling: ({ version }) => `Installing agentgear ${version} globally, so automatic sync and the \`agentgear\` command keep working…`,
     gInstalled: ({ path }) => `✓ installed globally (${path})`,
     gFailed: ({ err }) =>
-      `Couldn't install globally (${err}). Run \`npm install -g agentgear\` yourself; until then automatic sync runs the copy in npx's cache, which npm may clear.`,
+      `Couldn't install globally (${err}). Run \`npm install -g @uginven/agentgear\` yourself; until then automatic sync runs the copy in npx's cache, which npm may clear.`,
     no: () => 'No',
     confirmHint: () => '(←/→ choose, Enter to confirm, or press y / n)',
     pickHint: () => '(↑/↓ move, space toggles, a: all / none, Enter to confirm)',
@@ -395,7 +395,7 @@ const M = {
     gInstalling: ({ version }) => `正在全域安裝 agentgear ${version}，讓自動同步和 \`agentgear\` 命令一直可用…`,
     gInstalled: ({ path }) => `✓ 已全域安裝（${path}）`,
     gFailed: ({ err }) =>
-      `全域安裝失敗（${err}）。請自行執行 \`npm install -g agentgear\`；在此之前，自動同步用的是 npx 快取裡的副本，npm 清快取後就會失效。`,
+      `全域安裝失敗（${err}）。請自行執行 \`npm install -g @uginven/agentgear\`；在此之前，自動同步用的是 npx 快取裡的副本，npm 清快取後就會失效。`,
     no: () => '否',
     confirmHint: () => '（← → 選擇，Enter 確認；亦可直接按 y / n）',
     pickHint: () => '（↑ ↓ 移動，空白鍵勾選，a 全選／全不選，Enter 確認）',
@@ -763,7 +763,7 @@ MCP 子命令
   -v, --version     顯示版本
 
 範例
-  agentgear init
+  npx @uginven/agentgear init
   agentgear sync
   agentgear mcp import
   agentgear mcp sync --dry-run
@@ -830,7 +830,7 @@ OPTIONS
   -v, --version    Print the version
 
 EXAMPLES
-  agentgear init
+  npx @uginven/agentgear init
   agentgear sync
   agentgear mcp import
   agentgear mcp sync --dry-run

@@ -39,8 +39,8 @@ installed once and shared.
 ## Commands
 
 ```bash
-agentgear init          # detect agents, choose source, migrate strays, link everything
-agentgear init --plan   # what init would ask, as JSON (see below)
+npx @uginven/agentgear init      # detect agents, choose source, migrate strays, link everything
+npx @uginven/agentgear init --plan  # what init would ask, as JSON (see below)
 agentgear sync          # re-link skills (manual fallback; the watcher does this for you)
 agentgear sync --all    # run all five sync stages (skills, MCP, CLIs, instructions, plugins)
 agentgear diff          # preview pending changes across all five stages
@@ -62,10 +62,7 @@ agentgear backup        # create a private local snapshot (restore with `agentge
 The user's choices in `init` are arrow-key menus, which only show in a terminal. Your
 shell may lack a terminal. In that case, ask the user directly.
 
-If the CLI is missing, install it globally from GitHub with
-`npm install -g https://github.com/uginven/agentgear/archive/refs/heads/main.tar.gz`.
-
-1. Run `agentgear init --plan`. It prints JSON and writes nothing; `questions`
+1. Run `npx @uginven/agentgear init --plan`. It prints JSON and writes nothing; `questions`
    lists what init would ask (empty means there is nothing to decide).
 2. Ask the user each question with your own ask-the-user tool, so they choose with
    buttons; if none is listed in your tools this turn, ask in chat. Show the `items`
@@ -84,7 +81,9 @@ If the CLI is missing, install it globally from GitHub with
    With one choice per question (Codex), offer "share all" and "share none" for the
    plugins and let the user type the ids they want in the free-text answer.
 3. Run init with exactly their answers, one flag per question in the plan:
-   `agentgear init --migrate <yes|no> --share-plugins <all|none|id,id> --auto <yes|no>`.
+   `npx @uginven/agentgear init --migrate <yes|no> --share-plugins <all|none|id,id> --auto <yes|no>`.
+   Run through npx, init also installs `@uginven/agentgear` globally (`installsGlobally: true` in the
+   plan), so the watcher never depends on npm's cache; tell the user. `--no-global` skips it.
 
 Never pass `-y` instead: it answers yes to everything the user has not seen. Later, the
 same way: list with `agentgear plugin import --dry-run`, ask, then run

@@ -1,6 +1,6 @@
 {
-  "name": "agentgear",
-  "version": "0.15.0",
+  "name": "@uginven/agentgear",
+  "version": "0.15.1",
   "description": "One shared setup for Claude Code, Codex (ChatGPT app) and Antigravity — agent skills, plugins, MCP servers, CLI awareness and global memory/rules (CLAUDE.md / AGENTS.md), installed once and synced to every agent automatically.",
   "type": "module",
   "bin": {
@@ -45,6 +45,9 @@
     "developer-tools"
   ],
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "homepage": "https://github.com/uginven/agentgear#readme",
   "bugs": {
     "url": "https://github.com/uginven/agentgear/issues"

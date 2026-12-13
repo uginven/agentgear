@@ -1576,7 +1576,7 @@ test('plugin import <id> shares only the plugins named', () => {
 
 /* ── run through npx: init installs agentgear globally for the watcher ─────── */
 
-// fake npm: `root -g` prints FAKE_NPM_ROOT; `install -g agentgear@x` puts a copy there
+// fake npm: `root -g` prints FAKE_NPM_ROOT; `install -g <pkg>@<ver>` puts a copy there
 const FAKE_NPM = `
 const fs = require('fs'), path = require('path');
 const a = process.argv.slice(2);
@@ -1585,7 +1585,9 @@ const root = process.env.FAKE_NPM_ROOT;
 if (a[0] === 'root' && a[1] === '-g') { process.stdout.write(root + '\\n'); process.exit(0); }
 if (a[0] === 'install' && a[1] === '-g') {
   if (process.env.FAKE_NPM_FAIL) { process.stderr.write('npm notice x\\nnpm error code EACCES\\n'); process.exit(243); }
-  const bin = path.join(root, 'agentgear', 'bin');
+  const spec = String(a[2] || 'agentgear');
+  const pkgName = spec.replace(/(?<=.)@[^@]+$/, '');
+  const bin = path.join(root, ...pkgName.split('/'), 'bin');
   fs.mkdirSync(bin, { recursive: true });
   fs.writeFileSync(path.join(bin, 'cli.js'), '// global copy\\n');
   process.exit(0);
@@ -1597,7 +1599,8 @@ process.exit(1);
 function npxHome() {
   const h = makeHome();
   const repo = path.dirname(path.dirname(CLI));
-  const pkg = h.p('.npm', '_npx', 'abc123', 'node_modules', 'agentgear');
+  const pkgJson = JSON.parse(fs.readFileSync(path.join(repo, 'package.json'), 'utf8'));
+  const pkg = h.p('.npm', '_npx', 'abc123', 'node_modules', ...pkgJson.name.split('/'));
   for (const d of ['bin', 'src', 'skills']) fs.cpSync(path.join(repo, d), path.join(pkg, d), { recursive: true });
   fs.copyFileSync(path.join(repo, 'package.json'), path.join(pkg, 'package.json'));
   fs.mkdirSync(h.p('.claude'), { recursive: true }); // an agent to link, so init reaches automatic sync
@@ -1617,13 +1620,14 @@ function npxHome() {
 
 test('init run through npx installs the same version globally, and the watcher runs that copy', (t) => {
   const h = npxHome();
-  const version = h.readJson(path.join(h.pkg, 'package.json')).version;
+  const { name, version } = h.readJson(path.join(h.pkg, 'package.json'));
   const out = h.npx({}, 'init', '-y');
   assert.match(out, new RegExp(`Installing agentgear ${version.replace(/\./g, '\\.')} globally`));
   assert.match(out, /installed globally/);
-  assert.match(h.npmLog(), new RegExp(`install -g agentgear@${version.replace(/\./g, '\\.')}`));
+  const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  assert.match(h.npmLog(), new RegExp(`install -g ${esc(name)}@${esc(version)}`));
   if (process.platform !== 'darwin') return t.skip('the watcher check reads the launchd plist');
-  assert.ok(h.plist().includes(path.join(h.root, 'agentgear', 'bin', 'cli.js')), 'watcher runs the global copy');
+  assert.ok(h.plist().includes(path.join(h.root, ...name.split('/'), 'bin', 'cli.js')), 'watcher runs the global copy');
   assert.ok(!h.plist().includes('_npx'), "watcher never runs npx's cache");
 });
 

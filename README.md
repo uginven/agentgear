@@ -9,7 +9,8 @@ Also syncs global memory and rules (`CLAUDE.md` / `AGENTS.md`): update preferenc
 **English** · [繁體中文](README.zh-Hant.md) · [简体中文](README.zh-Hans.md)
 
 <p>
-  <a href="https://github.com/uginven/agentgear/actions/workflows/test.yml"><img alt="Tests" src="https://github.com/uginven/agentgear/actions/workflows/test.yml/badge.svg?branch=main"></a>
+  <a href="https://www.npmjs.com/package/@uginven/agentgear"><img alt="npm" src="https://img.shields.io/npm/v/@uginven/agentgear?style=flat-square&color=E8553A&label=npm"></a>
+  <a href="https://github.com/uginven/agentgear/actions/workflows/test.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/uginven/agentgear/test.yml?branch=main&style=flat-square&label=tests"></a>
   <img alt="Node 18+" src="https://img.shields.io/badge/node-%3E%3D18-339933?style=flat-square">
   <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-0-2EA44F?style=flat-square">
   <a href="#license"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
@@ -39,11 +40,10 @@ Also syncs global memory and rules (`CLAUDE.md` / `AGENTS.md`): update preferenc
 ### In a terminal (recommended)
 
 ```sh
-npm install -g https://github.com/uginven/agentgear/archive/refs/heads/main.tar.gz
-agentgear init
+npx @uginven/agentgear init
 ```
 
-- The first command installs the CLI globally from GitHub. Run `agentgear init` to set it up.
+- Installs `@uginven/agentgear` globally so the `agentgear` command and automatic sync stay available after npm clears its cache (add `--no-global` to skip).
 - Detects your installed agents, links your skills, and asks before touching existing files or sharing plugins.
 - Turn on automatic sync once, and every change propagates to all agents within seconds.
 
@@ -52,7 +52,7 @@ agentgear init
 Paste this into **Claude Code**, **Codex**, or **Antigravity**:
 
 ```text
-Set up agentgear for me. If it's missing, run `npm install -g https://github.com/uginven/agentgear/archive/refs/heads/main.tar.gz`. Run `agentgear init --plan`, ask me each question, then run `agentgear init` with my answers.
+Set up agentgear for me (https://github.com/uginven/agentgear): run `npx @uginven/agentgear init --plan`, ask me each question in it, then run `npx @uginven/agentgear init` with my answers.
 ```
 
 The agent asks you one question at a time using its native UI (`AskUserQuestion`, `request_user_input`, or `ask_question`) and runs `init` with your exact choices.
@@ -340,13 +340,13 @@ agentgear init
 - **Requirements**: Node 18+ (zero npm dependencies). Automatic sync supports macOS (`launchd`) and Linux (`systemd`); Windows works with manual sync commands (plugin sync is macOS/Linux only). Git is only needed for `remote`.
 - **Update**:
   ```sh
-  npm install -g https://github.com/uginven/agentgear/archive/refs/heads/main.tar.gz
+  npm install -g @uginven/agentgear@latest
   agentgear sync   # refreshes the bundled /agentgear skill too
   ```
 - **Uninstall**:
   ```sh
   agentgear mcp auto off
-  npm uninstall -g agentgear
+  npm uninstall -g @uginven/agentgear
   ```
   Your skills remain in `~/.agents/skills/`, existing links keep working, and synced configs stay intact.
 

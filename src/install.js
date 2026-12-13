@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 /**
  * Global install.
  *
- * `npx agentgear` runs from npm's cache (…/_npx/<hash>/node_modules/agentgear),
+ * `npx @uginven/agentgear` runs from npm's cache (…/_npx/<hash>/node_modules/@uginven/agentgear),
  * which npm may clear at any time. The watcher stores the path of the CLI it
  * runs, so a watcher set up from there would stop working the day the cache is
  * cleaned. Run from npx, `init` therefore installs the same version globally,
@@ -18,7 +18,9 @@ import { fileURLToPath } from 'node:url';
 const NPM_TIMEOUT = 300_000;
 
 const ownCli = () => fileURLToPath(new URL('../bin/cli.js', import.meta.url));
-const ownVersion = () => JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
+const ownPkg = () => JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+const ownName = () => ownPkg().name;
+const ownVersion = () => ownPkg().version;
 
 /** Is this copy running out of npx's cache? */
 export function fromNpxCache(file = ownCli()) {
@@ -45,7 +47,7 @@ export function globalCli() {
   const r = npm(['root', '-g']);
   if (!r.ok || !r.out) return null;
   const root = r.out.split('\n').pop().trim();
-  const cli = path.join(root, 'agentgear', 'bin', 'cli.js');
+  const cli = path.join(root, ...ownName().split('/'), 'bin', 'cli.js');
   return fs.existsSync(cli) ? cli : null;
 }
 
@@ -61,12 +63,13 @@ export function stableCliPath() {
  */
 export function installGlobally() {
   if (!fromNpxCache()) return { state: 'not-npx' };
+  const name = ownName();
   const version = ownVersion();
-  const r = npm(['install', '-g', `agentgear@${version}`]);
+  const r = npm(['install', '-g', `${name}@${version}`]);
   if (!r.ok) return { state: 'failed', version, err: r.err };
   const cli = globalCli();
   if (!cli) return { state: 'failed', version, err: 'installed, but not found under `npm root -g`' };
   return { state: 'installed', version, path: cli };
 }
 
-export { ownVersion };
+export { ownName, ownVersion };
