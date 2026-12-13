@@ -1,0 +1,33 @@
+name: Test
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        node: [18, 24]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - name: Run offline tests in an isolated home
+        shell: bash
+        env:
+          AGENTGEAR_NO_ACTIVATE: '1'
+          CLAUDE_CONFIG_DIR: ''
+          CODEX_HOME: ''
+          XDG_CONFIG_HOME: ''
+        run: |
+          test_home="$(mktemp -d)"
+          mkdir -p "$test_home/empty-bin"
+          env HOME="$test_home" USERPROFILE="$test_home" AGENTGEAR_PLUGIN_BIN_DIRS="$test_home/empty-bin" node --test test/*.test.mjs

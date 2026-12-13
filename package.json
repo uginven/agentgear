@@ -1,0 +1,60 @@
+{
+  "name": "agentgear",
+  "version": "0.15.0",
+  "description": "One shared setup for Claude Code, Codex (ChatGPT app) and Antigravity — agent skills, plugins, MCP servers, CLI awareness and global memory/rules (CLAUDE.md / AGENTS.md), installed once and synced to every agent automatically.",
+  "type": "module",
+  "bin": {
+    "agentgear": "bin/cli.js",
+    "asl": "bin/cli.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin",
+    "src",
+    "skills",
+    "README.md",
+    "README.zh-Hant.md",
+    "README.zh-Hans.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "ai",
+    "agent",
+    "ai-agents",
+    "skills",
+    "agent-skills",
+    "plugins",
+    "agent-memory",
+    "claude-md",
+    "agents-md",
+    "mcp",
+    "mcp-servers",
+    "mcp-manager",
+    "model-context-protocol",
+    "claude-code",
+    "codex",
+    "chatgpt",
+    "openai",
+    "anthropic",
+    "antigravity",
+    "symlink",
+    "sync",
+    "cli",
+    "developer-tools"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/uginven/agentgear#readme",
+  "bugs": {
+    "url": "https://github.com/uginven/agentgear/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uginven/agentgear.git"
+  },
+  "scripts": {
+    "start": "node bin/cli.js",
+    "test": "node --test"
+  }
+}
